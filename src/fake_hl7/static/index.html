@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fake HL7 Server</title>
+    <link rel="stylesheet" href="/static/app.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div>
+        <h1>Fake HL7 Server</h1>
+        <p class="sub">HL7 v2.9.1 + FHIR R5 · poll every 10 seconds</p>
+      </div>
+      <div class="status" id="status">Idle</div>
+    </header>
+
+    <section class="controls">
+      <label>
+        Profile
+        <select id="profile">
+          <option value="adt-a01">ADT^A01 admit (full)</option>
+          <option value="adt-set">ADT set (A01 / A03 / A08)</option>
+          <option value="oru-r01">ORU^R01 lab result</option>
+          <option value="fhir">FHIR R5 focus</option>
+        </select>
+      </label>
+      <label id="event-wrap" class="hidden">
+        Event
+        <select id="event">
+          <option value="A01">A01 Admit</option>
+          <option value="A03">A03 Discharge</option>
+          <option value="A08">A08 Update</option>
+        </select>
+      </label>
+      <button id="start" type="button">Start</button>
+      <button id="stop" type="button" disabled>Stop</button>
+      <button id="clear" type="button" class="ghost">Clear</button>
+    </section>
+
+    <main class="layout">
+      <section class="panel list-panel">
+        <header class="panel-head">
+          <h2>Accumulated records</h2>
+          <span id="count">0</span>
+        </header>
+        <ul id="record-list" class="record-list">
+          <li class="empty">Press Start to fetch a record every 10 seconds.</li>
+        </ul>
+      </section>
+
+      <section class="panel review-panel">
+        <header class="panel-head">
+          <h2>Review</h2>
+          <span id="review-hint">Stop polling to inspect a record</span>
+        </header>
+        <div id="review" class="review muted">
+          Select a record after Stop to pretty-print segments and FHIR resources.
+        </div>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
